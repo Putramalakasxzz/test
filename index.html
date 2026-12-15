@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Jaga Sungai</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== awal========== -->
+<div id="awal">
+  <img class="logo" src="img/a_clean_vector_logo_branding_image_on_a_white_back.png" alt="Jaga Sungai">
+  <h2>Bersama Jaga Kebersihan Sungai<br>untuk Masa Depan yang lebih Baik</h2>
+  <a class="btn" href="#login">Masuk ke Dashboard →</a>
+  <img class="kota" src="img/kota.png" alt="">
+</div>
+
+<!-- ========== navigasi samping ========== -->
+<input type="checkbox" id="buka" hidden>
+<aside>
+  <img src="img/IMG_4974.PNG" alt="Jaga Sungai">
+  <a href="#dashboard"> Dashboard</a>
+  <a href="#laporan">Laporan</a>
+  <a href="#peta"> Peta Monitoring</a>
+  <a href="#komunitas"> Komunitas</a>
+  <a href="#pengguna"> Pengguna</a>
+  <a href="#pengaturan"> Pengaturan</a>
+  <a class="keluar" href="#login">↪ Log out</a>
+</aside>
+<main>
+
+<!-- ========== login ========== -->
+<section id="login" class="page">
+  <form class="box" action="#dashboard">
+    <img src="img/a_clean_vector_logo_branding_image_on_a_white_back.png" alt="Jaga Sungai">
+    <h1>Login Admin</h1>
+    <p>Silakan masuk untuk melanjutkan</p>
+    <input type="email" placeholder="Email admin" required>
+    <input type="password" placeholder="Password" required>
+    <button class="btn">Masuk</button>
+  </form>
+</section>
+
+<!-- ========== navigasi atas ========== -->
+<header><label for="buka">☰</label><input type="search" placeholder="🔍 Cari sesuatu..."><span>🔔</span><div><b>Admin Yuma</b><small>Admin 1</small></div></header>
+
+<!-- ========== dashboard ========== -->
+<section id="dashboard" class="page">
+<h1>Dashboard Admin</h1>
+<p>Selamat datang, Admin</p>
+<div class="stat">
+  <div class="b">📋 <b>12</b><small>Laporan baru</small></div>
+  <div class="g">👥 <b>8</b><small>Total pengguna</small></div>
+  <div class="r">⚠️ <b>3</b><small>Area tercemar</small></div>
+  <div class="u">🌿 <b>95%</b><small>Sungai terpantau</small></div>
+</div>
+<div class="dua">
+  <div class="box"><h3>Statistik Laporan</h3>
+    <svg viewBox="0 0 370 165"><path d="M20 30H350M20 65H350M20 100H350M20 140H350" stroke="#ddd"/><polyline points="20,130 75,95 130,80 185,100 240,70 295,75 350,30" fill="none" stroke="#1a73e8" stroke-width="3"/><text x="10" y="158">Sen</text><text x="65" y="158">Sel</text><text x="120" y="158">Rab</text><text x="175" y="158">Kam</text><text x="230" y="158">Jum</text><text x="285" y="158">Sab</text><text x="340" y="158">Min</text></svg>
+  </div>
+  <div class="box"><h3>Peta Monitoring Sungai <a href="#peta">Selengkapnya →</a></h3><div id="mini" class="map"></div></div>
+  <div class="box"><h3>Laporan Terbaru <a href="#laporan">Lihat Semua →</a></h3><table>
+<tr><th>#</th><th>Pelapor</th><th>Lokasi</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr>
+<tr class="Baru"><td>1</td><td>Alif Ramadhan</td><td>Sungai Cikapundung</td><td>13 Des 2026 14.32</td><td><span class="st Baru">Baru</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr class="Diproses"><td>2</td><td>Yuma christiano</td><td>Sungai Cisangkuy</td><td> 13 Des 2026 13.20</td><td><span class="st Diproses">Diproses</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr class="Selesai"><td>3</td><td>Putramalakas</td><td>Sungai Citarum</td><td>13 Des 2026 11.45</td><td><span class="st Selesai">Selesai</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+</table></div>
+  <div class="box"><h3>Aktivitas Terbaru</h3><ul><li>📢 Laporan baru dari Budi Santoso di Sungai Cikapundung<small>2 menit lalu</small></li><li>✅ Laporan #1024 telah diselesaikan oleh Tim Monitoring<small>15 menit lalu</small></li><li>👤 Pengguna baru bergabung: Andi Saputra<small>1 jam lalu</small></li><li>ℹ️ Pembaruan sistem berhasil dilakukan<small>2 jam lalu</small></li></ul></div>
+</div>
+</section>
+
+<!-- ========== laporan ========== -->
+<section id="laporan" class="page">
+<h1>Laporan</h1>
+<p>Kelola laporan pencemaran sungai</p>
+<a class="btn kanan" download="laporan.csv" href="data:text/csv,Pelapor,Lokasi,Tanggal,Status%0ABudi%20Santoso,Sungai%20Cikapundung,30%20Nov%202026%2014.32,Baru%0ASiti%20Amelia,Sungai%20Cisangkuy,30%20Nov%202026%2013.20,Diproses%0ARizky%20Pratama,Sungai%20Citarum,30%20Nov%202026%2011.45,Selesai%0ADewi%20Lestari,Sungai%20Citarum,29%20Nov%202026%2020.10,Selesai%0AAhmad%20Fauzi,Sungai%20Cikapundung,29%20Nov%202026%2018.30,Diproses">Export Laporan</a>
+<input type="radio" name="s" id="sSemua" hidden checked>
+<input type="radio" name="s" id="sBaru" hidden>
+<input type="radio" name="s" id="sDiproses" hidden>
+<input type="radio" name="s" id="sSelesai" hidden>
+<div class="tab"><label for="sSemua">Semua (5)</label><label for="sBaru">Baru (1)</label><label for="sDiproses">Diproses (2)</label><label for="sSelesai">Selesai (2)</label></div>
+<table>
+<tr><th>#</th><th>Pelapor</th><th>Lokasi</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr>
+<tr class="Baru"><td>1</td><td>Alif Ramadhan</td><td>Sungai Cikapundung</td><td>30 Nov 2026 14.32</td><td><span class="st Baru">Baru</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr class="Diproses"><td>2</td><td>Prilita Ersa</td><td>Sungai Cisangkuy</td><td>30 Nov 2026 13.20</td><td><span class="st Diproses">Diproses</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr class="Selesai"><td>3</td><td>yuma christiano</td><td>Sungai Citarum</td><td>30 Nov 2026 11.45</td><td><span class="st Selesai">Selesai</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr class="Selesai"><td>4</td><td>Putramalakas</td><td>Sungai Citarum</td><td>29 Nov 2026 20.10</td><td><span class="st Selesai">Selesai</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr class="Diproses"><td>5</td><td>Virna Abigail</td><td>Sungai Cikapundung</td><td>29 Nov 2026 18.30</td><td><span class="st Diproses">Diproses</span></td><td><a href="#detail">👁</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+</table>
+<div class="hal"></div>
+</section>
+
+<!-- ========== peta ========== -->
+<section id="peta" class="page">
+<h1>Peta Monitoring Sungai</h1>
+<p>Pantau kondisi sungai</p>
+<input type="radio" name="p" id="pa" checked hidden><input type="radio" name="p" id="pb" hidden><input type="radio" name="p" id="pc" hidden>
+<div class="tab"><label for="pa">Semua status</label><label for="pb">Baik</label><label for="pc">Tercemar</label></div>
+<div id="map" class="map"></div>
+</section>
+
+<!-- ========== komunitas ========== -->
+<section id="komunitas" class="page">
+<h1>Komunitas</h1>
+<p>Kelola komunitas peduli sungai</p>
+<a class="btn kanan" href="#tambahkom">+ Tambahkan Komunitas</a>
+<div class="kom">
+  <div class="box"><img src="img/pandawara.png" alt="pandawara"><h3>Sahabat Sungai Bandung</h3><small>124 anggota<br>aktif sejak 2024</small><a href="#komunitas">Lihat semua →</a></div>
+  <div class="box"><img src="img/bandungkomunitas.jpg" alt=""><h3>Relawan Citarum</h3><small>602 anggota<br>aktif sejak 2022</small><a href="#komunitas">Lihat semua →</a></div>
+  <div class="box"><img src="img/986e59db7003eb4ed86dab4d6a85c0dc.jpg" alt="peduli Lingkungan"><h3>Peduli Lingkungan</h3><small>320 anggota<br>aktif sejak 2023</small><a href="#komunitas">Lihat semua →</a></div>
+</div>
+</section>
+
+<!-- ========== pengguna ========== -->
+<section id="pengguna" class="page">
+<h1>Pengguna</h1>
+<p>Kelola akun pengguna aplikasi</p>
+<a class="btn kanan" href="#tambahuser">+ Tambah Pengguna</a>
+<table>
+<tr><th>#</th><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Aksi</th></tr>
+<tr><td>1</td><td>Alif Ramadhan</td><td>alifwibu@gmail.com</td><td>Pengguna</td><td><span class="st Selesai">Aktif</span></td><td><a href="#tambahuser">✏️</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr><td>2</td><td>Putramalakas</td><td>Putraganteng@gmail.com</td><td>Pengguna</td><td><span class="st Selesai">Aktif</span></td><td><a href="#tambahuser">✏️</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+<tr><td>3</td><td>Prilita Ersa</td><td>Prilibocil@gmail.com</td><td>Pengguna</td><td><span class="st Selesai">Aktif</span></td><td><a href="#tambahuser">✏️</a> <label class="hapus" title="Hapus">🗑<input type="checkbox" hidden></label></td></tr>
+</table>
+</section>
+
+<!-- ========== tambah pengguna ========== -->
+<section id="tambahuser" class="page">
+<h1>Data Pengguna</h1>
+<p>Tambah atau ubah pengguna</p>
+<form class="box" action="#pengguna"><input required placeholder="Nama"><input required type="email" placeholder="Email"><button class="btn">Simpan</button></form>
+</section>
+
+<!-- ========== tambah komunitas ========== -->
+<section id="tambahkom" class="page">
+<h1>Komunitas Baru</h1>
+<p>Tambahkan komunitas</p>
+<form class="box" action="#komunitas"><input required placeholder="Nama komunitas"><input type="number" min="1" placeholder="Jumlah anggota"><button class="btn">Simpan</button></form>
+</section>
+
+<!-- ========== pengaturan ========== -->
+<section id="pengaturan" class="page">
+<h1>Pengaturan</h1>
+<p>Atur konfigurasi sistem aplikasi</p>
+<div class="atur">
+  <div class="box"><details name="a"><summary>Notifikasi</summary><p><label><input type="checkbox" checked> Kirim notifikasi laporan baru</label></p></details><details name="a"><summary>Keamanan</summary><p><input type="password" placeholder="Password baru"></p></details><details name="a"><summary>Integrasi</summary><p>Belum ada layanan terhubung.</p></details><details name="a"><summary>Tentang aplikasi</summary><p>Jaga Sungai versi 1.0</p></details></div>
+  <form class="box" action="#pengaturan"><h3>Informasi Aplikasi</h3>
+    <label>Nama Aplikasi<input value="Jaga Sungai"></label>
+    <label>Deskripsi<input value="Aplikasi untuk memantau dan menjaga kebersihan sungai."></label>
+    <label>Logo aplikasi<input type="file" accept="image/*"></label>
+    <button class="btn">Simpan perubahan</button>
+  </form>
+</div>
+</section>
+
+<!-- ========== detail laporan ========== -->
+<section id="detail" class="page">
+<h1><a href="#laporan">←</a> Detail Laporan</h1>
+<p>13 Des 2026, 14.32</p>
+<div class="dua">
+  <div><img class="foto" src="img/Pack it out.jpg" alt="Foto laporan"><h3>Deskripsi Laporan</h3><p>Terlihat banyak sampah plastik di sekitar aliran sungai.</p><img src="img/Indonesien.jpg" alt=""> <img src="img/d4f9bb98a459879cd4ead0f1970c5145.jpg" alt=""></div>
+  <form class="box" action="#laporan"><b>Lokasi</b>Sungai Cikapundung<span class="st Baru">Baru</span>
+    <b>Tanggapan Admin</b><textarea rows="4">Terima kasih atas laporannya. Kami akan segera menindaklanjuti.</textarea>
+    <button class="btn merah">Tolak</button><button class="btn">Proses laporan</button>
+  </form>
+</div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
